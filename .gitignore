@@ -28,3 +28,7 @@ soc_platform.db
 Thumbs.db
 .idea/
 .vscode/
+
+# Personal LinkedIn profile kit (contains personal contact data)
+LINKEDIN_PROFILE.md
+GITHUB_PROFILE_README.md
