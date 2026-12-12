@@ -1,0 +1,97 @@
+{
+  "report_metadata": {
+    "report_id": "SOC-RPT-20261212081638",
+    "timestamp": "2026-12-12 08:16:38",
+    "model_type": "lightgbm_binary+multiclass",
+    "standard": "ISO 27001 / NIST SOC 2"
+  },
+  "executive_summary": {
+    "accuracy": 0.986836,
+    "precision": 0.863021,
+    "recall": 0.995093,
+    "f1_score": 0.924364,
+    "specificity": 0.986109,
+    "fpr": 0.013891,
+    "fnr": 0.004907,
+    "risk_level": "منخفض",
+    "accuracy_grade": "ممتاز",
+    "fpr_grade": "ممتاز"
+  },
+  "confusion_matrix": {
+    "tn": 2721662,
+    "fp": 38338,
+    "fn": 1191,
+    "tp": 241545
+  },
+  "attack_detection_rate": {
+    "tcp_syn_f": 1.0,
+    "tcp_red_w": 0.999675,
+    "icmp_smf": 0.996239,
+    "udp_f": 0.890889,
+    "tcp_land": 0.999498,
+    "tcp_w32_w": 1.0,
+    "icmp_f": 0.997172,
+    "http_f": 0.840688,
+    "tcp_udp_win_p": 0.999198,
+    "udp_reaper_w": 0.987234,
+    "smtp_b": 0.95302,
+    "udp_0": 0.989474
+  },
+  "attack_type_counts": {
+    "none": 13800000,
+    "tcp_syn_f": 600406,
+    "tcp_red_w": 477166,
+    "icmp_smf": 45204,
+    "udp_f": 35561,
+    "tcp_land": 19918,
+    "tcp_w32_w": 9230,
+    "icmp_f": 8837,
+    "http_f": 8724,
+    "tcp_udp_win_p": 6232,
+    "udp_reaper_w": 1176,
+    "smtp_b": 747,
+    "udp_0": 477
+  },
+  "feature_importance": {
+    "td": 0.056893,
+    "sp": 0.190901,
+    "dp": 0.114844,
+    "stos": 0.073622,
+    "ipkt": 0.034199,
+    "ibyt": 0.094904,
+    "same_ip": 0.0,
+    "same_port": 0.001659,
+    "log_td": 0.011506,
+    "log_ipkt": 0.007023,
+    "log_ibyt": 0.019835,
+    "bytes_per_pkt": 0.146926,
+    "pkts_per_sec": 0.041117,
+    "bytes_per_sec": 0.060316,
+    "syn": 0.014011,
+    "ack": 0.012741,
+    "psh": 0.00427,
+    "rst": 0.019164,
+    "fin": 0.00907,
+    "proto_code": 0.023576,
+    "src_port_cat": 0.019447,
+    "dst_port_cat": 0.043975
+  },
+  "score_statistics": null,
+  "recommendations": [
+    {
+      "area": "Accuracy",
+      "status": "good",
+      "value": 0.986836
+    },
+    {
+      "area": "FPR",
+      "status": "good",
+      "value": 0.013891
+    },
+    {
+      "area": "Recall",
+      "status": "good",
+      "value": 0.995093
+    }
+  ]
+}

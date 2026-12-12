@@ -1,0 +1,6 @@
+﻿is_attack,attack_score,attack_type,attack_type_ar,severity,confidence,recommended_action
+False,0.000371,none,طبيعي,low,0.999629,لا إجراء مطلوب
+False,7.1e-05,none,طبيعي,low,0.999929,لا إجراء مطلوب
+False,0.006579,none,طبيعي,low,0.993421,لا إجراء مطلوب
+False,0.000163,none,طبيعي,low,0.999837,لا إجراء مطلوب
+False,0.000409,none,طبيعي,low,0.999591,لا إجراء مطلوب

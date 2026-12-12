@@ -1,0 +1,98 @@
+{
+  "class_names": [
+    "none",
+    "tcp_syn_f",
+    "tcp_red_w",
+    "icmp_smf",
+    "udp_f",
+    "tcp_land",
+    "tcp_w32_w",
+    "icmp_f",
+    "http_f",
+    "tcp_udp_win_p",
+    "udp_reaper_w",
+    "smtp_b",
+    "udp_0"
+  ],
+  "attack_class_names": [
+    "tcp_syn_f",
+    "tcp_red_w",
+    "icmp_smf",
+    "udp_f",
+    "tcp_land",
+    "tcp_w32_w",
+    "icmp_f",
+    "http_f",
+    "tcp_udp_win_p",
+    "udp_reaper_w",
+    "smtp_b",
+    "udp_0"
+  ],
+  "class_info": {
+    "none": {
+      "ar": "طبيعي",
+      "severity": "low",
+      "action": "لا إجراء مطلوب"
+    },
+    "tcp_syn_f": {
+      "ar": "هجوم SYN Flood",
+      "severity": "critical",
+      "action": "تفعيل SYN Cookies وتحديد معدل الاتصالات"
+    },
+    "tcp_red_w": {
+      "ar": "دودة Red/CodeRed",
+      "severity": "critical",
+      "action": "عزل المضيف المصاب وفحص خدمات الويب"
+    },
+    "icmp_smf": {
+      "ar": "هجوم ICMP Smurf",
+      "severity": "high",
+      "action": "حجب ICMP Broadcast وتصفية المصادر المزيفة"
+    },
+    "udp_f": {
+      "ar": "هجوم UDP Flood",
+      "severity": "high",
+      "action": "تحديد معدل UDP وحجب المصادر المتكررة"
+    },
+    "tcp_land": {
+      "ar": "هجوم LAND",
+      "severity": "high",
+      "action": "حجب الحزم ذات عناوين/منافذ مصدر ووجهة متطابقة"
+    },
+    "tcp_w32_w": {
+      "ar": "دودة W32/Blaster",
+      "severity": "critical",
+      "action": "عزل المنفذ 4444 وفحص المضيفين المصابين"
+    },
+    "icmp_f": {
+      "ar": "هجوم ICMP Flood",
+      "severity": "high",
+      "action": "تحديد معدل ICMP وحجب المصادر المتكررة"
+    },
+    "http_f": {
+      "ar": "هجوم HTTP Flood",
+      "severity": "high",
+      "action": "تفعيل WAF وتحديد معدل الطلبات"
+    },
+    "tcp_udp_win_p": {
+      "ar": "استغلال SMB/دودة",
+      "severity": "critical",
+      "action": "عزل المنفذ 445 وتطبيق تحديثات SMB"
+    },
+    "udp_reaper_w": {
+      "ar": "دودة Reaper IoT",
+      "severity": "critical",
+      "action": "عزل أجهزة IoT المصابة وفحص حركة المنافذ"
+    },
+    "smtp_b": {
+      "ar": "تخمين كلمات مرور SMTP",
+      "severity": "high",
+      "action": "تحديد معدل SMTP وتفعيل الحظر المؤقت"
+    },
+    "udp_0": {
+      "ar": "شذوذ UDP Port 0",
+      "severity": "medium",
+      "action": "فحص الحزم ذات المنفذ 0 وحجبها"
+    }
+  }
+}

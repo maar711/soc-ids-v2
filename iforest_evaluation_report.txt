@@ -1,0 +1,12 @@
+SOC IDS v2 ? Isolation Forest Report
+========================================================
+Threshold       : -0.47967994538428604
+FPR             : 1.02%
+FNR             : 99.86%
+Sample Size     : 1,000,000
+Confusion Matrix:
+  TN=181,888  FP=1,878
+  FN=16,211  TP=23
+
+Note: Isolation Forest is an optional zero-day layer; the supervised
+LightGBM binary model is the primary detector.

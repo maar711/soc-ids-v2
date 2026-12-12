@@ -1,0 +1,112 @@
+{
+  "td": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "Flow duration (seconds)"
+  },
+  "sp": {
+    "type": "numeric",
+    "default": 0,
+    "description": "Source port"
+  },
+  "dp": {
+    "type": "numeric",
+    "default": 0,
+    "description": "Destination port"
+  },
+  "stos": {
+    "type": "numeric",
+    "default": 0,
+    "description": "Source type of service"
+  },
+  "ipkt": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "Input packet count"
+  },
+  "ibyt": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "Input byte count"
+  },
+  "same_ip": {
+    "type": "numeric",
+    "default": 0,
+    "description": "Source IP equals destination IP"
+  },
+  "same_port": {
+    "type": "numeric",
+    "default": 0,
+    "description": "Source port equals destination port"
+  },
+  "log_td": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "log1p(flow duration)"
+  },
+  "log_ipkt": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "log1p(packet count)"
+  },
+  "log_ibyt": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "log1p(byte count)"
+  },
+  "bytes_per_pkt": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "Bytes per packet"
+  },
+  "pkts_per_sec": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "Packets per second"
+  },
+  "bytes_per_sec": {
+    "type": "numeric",
+    "default": 0.0,
+    "description": "Bytes per second"
+  },
+  "syn": {
+    "type": "numeric",
+    "default": 0,
+    "description": "TCP SYN flag"
+  },
+  "ack": {
+    "type": "numeric",
+    "default": 0,
+    "description": "TCP ACK flag"
+  },
+  "psh": {
+    "type": "numeric",
+    "default": 0,
+    "description": "TCP PSH flag"
+  },
+  "rst": {
+    "type": "numeric",
+    "default": 0,
+    "description": "TCP RST flag"
+  },
+  "fin": {
+    "type": "numeric",
+    "default": 0,
+    "description": "TCP FIN flag"
+  },
+  "proto_code": {
+    "type": "numeric",
+    "default": 0,
+    "description": "Encoded protocol"
+  },
+  "src_port_cat": {
+    "type": "numeric",
+    "default": 0,
+    "description": "Source port category code"
+  },
+  "dst_port_cat": {
+    "type": "numeric",
+    "default": 0,
+    "description": "Destination port category code"
+  }
+}

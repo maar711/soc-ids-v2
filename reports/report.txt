@@ -1,0 +1,67 @@
+======================================================================
+     SOC ANOMALY GUARD — PROFESSIONAL SECURITY REPORT
+     Professional Network Anomaly Detection Report
+======================================================================
+
+  Report ID       : SOC-RPT-20261212081638
+  Date            : 2026-12-12 08:16:38
+  Model Type      : lightgbm_binary+multiclass
+  Threshold       : 0.5
+  Risk Level      : منخفض
+
+══ EXECUTIVE SUMMARY ════════════════════════════════════════
+  Accuracy        : 98.68%  [ممتاز]
+  Precision       : 86.30%
+  Recall          : 99.51%
+  F1-Score        : 92.44%
+  Specificity     : 98.61%
+
+══ ERROR RATES ═════════════════════════════════════════════
+  FPR (False Positive Rate)  : 1.39%  [ممتاز]
+  FNR (False Negative Rate)  : 0.49%
+
+══ CONFUSION MATRIX ═════════════════════════════════════════
+  True Negative  (TN):  2,721,662   | False Positive (FP):     38,338
+  False Negative (FN):      1,191   | True Positive  (TP):    241,545
+
+══ TEST DATA ═══════════════════════════════════════════════
+  Total Samples      : 3,002,736
+  Normal Samples     : 2,760,000
+  Anomaly Samples    : 242,736
+
+══ ATTACK DETECTION RATES ════════════════════════════════════
+  هجوم SYN Flood            (SYN Flood           ) ████████████████████ 100.0%
+  دودة Red/CodeRed          (Red/CodeRed Worm    ) ███████████████████░ 100.0%
+  هجوم ICMP Smurf           (ICMP Smurf          ) ███████████████████░ 99.6%
+  هجوم UDP Flood            (UDP Flood           ) █████████████████░░░ 89.1%
+  هجوم LAND                 (LAND Attack         ) ███████████████████░ 99.9%
+  دودة W32/Blaster          (W32/Blaster Worm    ) ████████████████████ 100.0%
+  هجوم ICMP Flood           (ICMP Flood          ) ███████████████████░ 99.7%
+  هجوم HTTP Flood           (HTTP Flood          ) ████████████████░░░░ 84.1%
+  استغلال SMB/دودة          (SMB Exploit/Worm    ) ███████████████████░ 99.9%
+  دودة Reaper IoT           (Reaper IoT Worm     ) ███████████████████░ 98.7%
+  تخمين كلمات مرور SMTP     (SMTP Brute Force    ) ███████████████████░ 95.3%
+  شذوذ UDP Port 0           (UDP Port 0 Anomaly  ) ███████████████████░ 98.9%
+
+══ TOP FEATURE IMPORTANCE ═════════════════════════════════════
+  sp                                  ███████████████████░ 19.09%
+  bytes_per_pkt                       ██████████████░░░░░░ 14.69%
+  dp                                  ███████████░░░░░░░░░ 11.48%
+  ibyt                                █████████░░░░░░░░░░░ 9.49%
+  stos                                ███████░░░░░░░░░░░░░ 7.36%
+  bytes_per_sec                       ██████░░░░░░░░░░░░░░ 6.03%
+  td                                  █████░░░░░░░░░░░░░░░ 5.69%
+  dst_port_cat                        ████░░░░░░░░░░░░░░░░ 4.40%
+  pkts_per_sec                        ████░░░░░░░░░░░░░░░░ 4.11%
+  ipkt                                ███░░░░░░░░░░░░░░░░░ 3.42%
+
+══ RECOMMENDATIONS ═════════════════════════════════════════
+  1. Accuracy: 98.7% — Excellent
+  2. FPR: 1.39% — Excellent
+  3. Retrain every 30 days with fresh traffic data
+  4. Risk Level: منخفض
+
+======================================================================
+  SOC Anomaly Guard — 2026-12-12 08:16:38 — SOC-RPT-20261212081638
+  Compliant with ISO 27001, NIST SOC 2 standards
+======================================================================

@@ -1,0 +1,134 @@
+{
+  "fields": [
+    {
+      "name": "td",
+      "type": "numeric",
+      "default": 0.0,
+      "description": "Flow duration (seconds)"
+    },
+    {
+      "name": "sa",
+      "type": "text",
+      "default": "0.0.0.0",
+      "description": "Source IP"
+    },
+    {
+      "name": "da",
+      "type": "text",
+      "default": "0.0.0.0",
+      "description": "Destination IP"
+    },
+    {
+      "name": "sp",
+      "type": "numeric",
+      "default": 0,
+      "description": "Source port"
+    },
+    {
+      "name": "dp",
+      "type": "numeric",
+      "default": 0,
+      "description": "Destination port"
+    },
+    {
+      "name": "pr",
+      "type": "categorical",
+      "default": "TCP",
+      "options": [
+        "UNKNOWN",
+        "ICMP",
+        "TCP",
+        "UDP",
+        "IPV6",
+        "ESP",
+        "GRE",
+        "ICMP6",
+        "AH",
+        "IGMP",
+        "OSPF"
+      ]
+    },
+    {
+      "name": "_flag1",
+      "type": "categorical",
+      "default": ".",
+      "options": [
+        ".",
+        "U",
+        "unknown"
+      ]
+    },
+    {
+      "name": "_flag2",
+      "type": "categorical",
+      "default": ".",
+      "options": [
+        ".",
+        "A",
+        "unknown"
+      ]
+    },
+    {
+      "name": "_flag3",
+      "type": "categorical",
+      "default": ".",
+      "options": [
+        ".",
+        "P",
+        "unknown"
+      ]
+    },
+    {
+      "name": "_flag4",
+      "type": "categorical",
+      "default": ".",
+      "options": [
+        ".",
+        "R",
+        "x",
+        "unknown"
+      ]
+    },
+    {
+      "name": "_flag5",
+      "type": "categorical",
+      "default": ".",
+      "options": [
+        ".",
+        "S",
+        "c",
+        "unknown"
+      ]
+    },
+    {
+      "name": "_flag6",
+      "type": "categorical",
+      "default": ".",
+      "options": [
+        ".",
+        "F",
+        "2",
+        "a",
+        "unknown"
+      ]
+    },
+    {
+      "name": "stos",
+      "type": "numeric",
+      "default": 0,
+      "description": "Source type of service"
+    },
+    {
+      "name": "ipkt",
+      "type": "numeric",
+      "default": 0,
+      "description": "Input packet count"
+    },
+    {
+      "name": "ibyt",
+      "type": "numeric",
+      "default": 0,
+      "description": "Input byte count"
+    }
+  ]
+}

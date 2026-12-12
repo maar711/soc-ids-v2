@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC-RPT-20261212081638 — تقرير أمني احترافي</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root { --bg:#0a0e1a; --surface:#111827; --surface2:#1a2235; --border:rgba(255,255,255,.08);
+  --cyan:#00d4f5; --pink:#ff3d7f; --green:#00e676; --yellow:#ffd740; --red:#ff1744;
+  --text:#e8edf5; --muted:#7a8aa0; --font:'Inter','Tajawal',sans-serif; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:var(--font); background:var(--bg); color:var(--text); line-height:1.7; direction:rtl; }
+.report-container { max-width:1100px; margin:0 auto; padding:2rem; }
+
+/* COVER */
+.cover { background:linear-gradient(135deg,#0a0e1a 0%,#1a1040 50%,#0a2030 100%);
+  border:1px solid var(--border); border-radius:20px; padding:3rem; text-align:center;
+  margin-bottom:2rem; position:relative; overflow:hidden; }
+.cover::before { content:''; position:absolute; top:-50%; right:-20%; width:500px; height:500px;
+  background:radial-gradient(circle,rgba(0,212,245,.08),transparent 70%); border-radius:50%; }
+.cover::after { content:''; position:absolute; bottom:-30%; left:-10%; width:400px; height:400px;
+  background:radial-gradient(circle,rgba(255,61,127,.06),transparent 70%); border-radius:50%; }
+.cover-content { position:relative; z-index:1; }
+.cover-icon { font-size:4rem; color:var(--cyan); margin-bottom:1rem;
+  filter:drop-shadow(0 0 20px rgba(0,212,245,.3)); }
+.cover h1 { font-size:2.2rem; font-weight:900; margin-bottom:.5rem;
+  background:linear-gradient(90deg,#fff,var(--cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.cover h2 { font-size:1.1rem; color:var(--muted); font-weight:400; margin-bottom:1.5rem; }
+.cover-meta { display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; }
+.cover-meta-item { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:10px; padding:.6rem 1.2rem; }
+.cover-meta-item small { color:var(--muted); font-size:.75rem; display:block; }
+.cover-meta-item strong { font-size:.95rem; }
+
+/* SECTION */
+.section { background:var(--surface); border:1px solid var(--border); border-radius:16px;
+  padding:2rem; margin-bottom:1.5rem; }
+.section-header { display:flex; align-items:center; gap:.8rem; margin-bottom:1.5rem;
+  padding-bottom:1rem; border-bottom:1px solid var(--border); }
+.section-header i { font-size:1.3rem; color:var(--cyan); }
+.section-header h2 { font-size:1.2rem; font-weight:700; }
+
+/* METRICS GRID */
+.metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
+.metric-card { background:var(--surface2); border:1px solid var(--border); border-radius:12px;
+  padding:1.2rem; text-align:center; transition:transform .2s; }
+.metric-card:hover { transform:translateY(-3px); }
+.metric-icon { font-size:1.8rem; margin-bottom:.5rem; }
+.metric-value { font-size:1.8rem; font-weight:900; display:block; }
+.metric-label { font-size:.78rem; color:var(--muted); display:block; margin-top:.3rem; }
+.metric-grade { font-size:.72rem; padding:2px 8px; border-radius:20px; display:inline-block; margin-top:.4rem; }
+.grade-excellent { background:rgba(0,230,118,.15); color:var(--green); }
+.grade-good { background:rgba(0,212,245,.15); color:var(--cyan); }
+.grade-acceptable { background:rgba(255,215,64,.15); color:var(--yellow); }
+.grade-weak { background:rgba(255,23,68,.15); color:var(--red); }
+
+/* RISK BOX */
+.risk-box { border-radius:12px; padding:1.2rem 1.5rem; margin-bottom:1.5rem;
+  display:flex; align-items:center; gap:1rem; }
+.risk-box i { font-size:2rem; }
+
+/* TABLE */
+table { width:100%; border-collapse:collapse; }
+th { background:var(--surface2); color:var(--cyan); padding:.8rem 1rem; text-align:right;
+  font-size:.85rem; font-weight:600; border-bottom:2px solid var(--border); }
+td { padding:.7rem 1rem; border-bottom:1px solid var(--border); font-size:.9rem; }
+tr:hover td { background:rgba(255,255,255,.02); }
+
+/* BAR */
+.bar-cell { background:rgba(255,255,255,.06); border-radius:30px; height:8px; overflow:hidden; min-width:120px; }
+.bar-fill { height:100%; border-radius:30px; background:var(--green); transition:width .5s; }
+.bar-cyan { background:var(--cyan) !important; }
+.rate-val { font-weight:700; font-size:.9rem; }
+.atk-name { font-weight:600; }
+.atk-en { font-size:.78rem; color:var(--muted); }
+
+/* CHART */
+.chart-container { position:relative; height:350px; width:100%; margin:1rem 0; }
+
+/* MATRIX */
+.matrix { display:grid; grid-template-columns:auto 1fr 1fr; gap:.5rem; max-width:500px; margin:0 auto; }
+.matrix-corner { } .matrix-hdr { text-align:center; font-weight:600; font-size:.85rem; color:var(--muted); padding:.5rem; }
+.matrix-rh { display:flex; align-items:center; justify-content:flex-end; font-weight:600; font-size:.85rem; color:var(--muted); padding:.5rem; }
+.matrix-cell { text-align:center; border-radius:10px; padding:1rem; }
+.matrix-cell .val { font-size:1.4rem; font-weight:800; font-family:monospace; display:block; }
+.matrix-cell .lbl { font-size:.7rem; color:var(--muted); }
+.m-tn { background:rgba(0,230,118,.06); border:1px solid rgba(0,230,118,.15); }
+.m-tn .val { color:var(--green); }
+.m-fp { background:rgba(255,23,68,.08); border:1px solid rgba(255,23,68,.2); }
+.m-fp .val { color:var(--red); }
+.m-fn { background:rgba(255,215,64,.06); border:1px solid rgba(255,215,64,.15); }
+.m-fn .val { color:var(--yellow); }
+.m-tp { background:rgba(0,212,245,.06); border:1px solid rgba(0,212,245,.15); }
+.m-tp .val { color:var(--cyan); }
+
+/* FOOTER */
+.report-footer { text-align:center; padding:2rem 0; color:var(--muted); font-size:.8rem; border-top:1px solid var(--border); margin-top:2rem; }
+.report-footer a { color:var(--cyan); text-decoration:none; }
+
+/* PRINT */
+@media print {
+  body { background:#fff; color:#111; }
+  .cover { background:#f0f4f8; border-color:#ddd; }
+  .cover h1 { -webkit-text-fill-color:#111; background:none; }
+  .section { background:#f8f9fa; border-color:#ddd; }
+  .metric-card { background:#fff; border-color:#ddd; }
+  .no-print { display:none !important; }
+}
+
+@media (max-width:768px) {
+  .metrics-grid { grid-template-columns:repeat(2,1fr); }
+  .cover h1 { font-size:1.6rem; }
+}
+</style>
+</head>
+<body>
+<div class="report-container">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-content">
+    <div class="cover-icon"><i class="fa-solid fa-shield-halved"></i></div>
+    <h1>تقرير أمني احترافي — SOC Anomaly Guard</h1>
+    <h2>Professional Security Report — Network Anomaly Detection</h2>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><small>رقم التقرير</small><strong>SOC-RPT-20261212081638</strong></div>
+      <div class="cover-meta-item"><small>تاريخ الإصدار</small><strong>2026-12-12 08:16:38</strong></div>
+      <div class="cover-meta-item"><small>نوع النموذج</small><strong>lightgbm_binary+multiclass</strong></div>
+      <div class="cover-meta-item"><small>عتبة القرار</small><strong>0.5</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- RISK ASSESSMENT -->
+<div class="risk-box" style="background:#00e67622; border:1px solid #00e676">
+  <i class="fa-solid fa-shield-halved" style="color:#00e676"></i>
+  <div>
+    <strong>تقييم المخاطر العام:</strong>
+    <span style="color:#00e676; font-weight:700; font-size:1.1rem">منخفض</span>
+    <span style="color:var(--muted); margin-right:1rem">|</span>
+    <span style="color:var(--muted)">معدل الإنذار الخاطئ: 1.39% — نسبة الاكتشاف: 99.51%</span>
+  </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="section">
+  <div class="section-header"><i class="fa-solid fa-chart-line"></i><h2>الملخص التنفيذي — Executive Summary</h2></div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon" style="color:var(--cyan)"><i class="fa-solid fa-bullseye"></i></div>
+      <span class="metric-value" style="color:var(--cyan)">98.7%</span>
+      <span class="metric-label">الدقة الإجمالية — Accuracy</span>
+      <span class="metric-grade grade-excellent">ممتاز</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon" style="color:var(--green)"><i class="fa-solid fa-bell-slash"></i></div>
+      <span class="metric-value" style="color:var(--green)">1.39%</span>
+      <span class="metric-label">معدل الإنذار الخاطئ — FPR</span>
+      <span class="metric-grade grade-excellent">ممتاز</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon" style="color:var(--yellow)"><i class="fa-solid fa-star"></i></div>
+      <span class="metric-value" style="color:var(--yellow)">92.4%</span>
+      <span class="metric-label">F1-Score</span>
+      <span class="metric-grade grade-excellent">جيد جداً</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon" style="color:var(--pink)"><i class="fa-solid fa-crosshairs"></i></div>
+      <span class="metric-value" style="color:var(--pink)">86.3%</span>
+      <span class="metric-label">الدقة الإيجابية — Precision</span>
+      <span class="metric-grade grade-good">جيد جداً</span>
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon" style="color:var(--green)"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <span class="metric-value" style="color:var(--green)">99.5%</span>
+      <span class="metric-label">نسبة الاسترجاع — Recall</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon" style="color:var(--cyan)"><i class="fa-solid fa-shield"></i></div>
+      <span class="metric-value" style="color:var(--cyan)">98.6%</span>
+      <span class="metric-label">الخصوصية — Specificity</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon" style="color:var(--red)"><i class="fa-solid fa-eye-slash"></i></div>
+      <span class="metric-value" style="color:var(--red)">0.49%</span>
+      <span class="metric-label">معدل التفويت — FNR</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon" style="color:var(--muted)"><i class="fa-solid fa-database"></i></div>
+      <span class="metric-value" style="color:var(--text)">3,002,736</span>
+      <span class="metric-label">إجمالي عينات الاختبار</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONFUSION MATRIX -->
+<div class="section">
+  <div class="section-header"><i class="fa-solid fa-table-cells"></i><h2>مصفوفة الارتباك — Confusion Matrix</h2></div>
+  <div class="matrix">
+    <div class="matrix-corner"></div>
+    <div class="matrix-hdr">متوقع: طبيعي</div>
+    <div class="matrix-hdr">متوقع: هجوم</div>
+    <div class="matrix-rh">فعلي: طبيعي</div>
+    <div class="matrix-cell m-tn"><span class="val">2,721,662</span><span class="lbl">True Negative ✓</span></div>
+    <div class="matrix-cell m-fp"><span class="val">38,338</span><span class="lbl">False Positive ⚠</span></div>
+    <div class="matrix-rh">فعلي: هجوم</div>
+    <div class="matrix-cell m-fn"><span class="val">1,191</span><span class="lbl">False Negative ✗</span></div>
+    <div class="matrix-cell m-tp"><span class="val">241,545</span><span class="lbl">True Positive ✓</span></div>
+  </div>
+</div>
+
+<!-- ATTACK ANALYSIS -->
+<div class="section">
+  <div class="section-header"><i class="fa-solid fa-shield-virus"></i><h2>تحليل الهجمات — Attack Analysis</h2></div>
+  <table>
+    <thead><tr><th>نوع الهجوم</th><th>الاسم الإنجليزي</th><th>نسبة الاكتشاف</th><th>النسبة</th></tr></thead>
+    <tbody><tr>
+            <td><span class="atk-name">هجوم SYN Flood</span></td>
+            <td><span class="atk-en">SYN Flood</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:100%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">100.0%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">دودة Red/CodeRed</span></td>
+            <td><span class="atk-en">Red/CodeRed Worm</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:100%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">100.0%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">هجوم ICMP Smurf</span></td>
+            <td><span class="atk-en">ICMP Smurf</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:100%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">99.6%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">هجوم UDP Flood</span></td>
+            <td><span class="atk-en">UDP Flood</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:89%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">89.1%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">هجوم LAND</span></td>
+            <td><span class="atk-en">LAND Attack</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:100%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">99.9%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">دودة W32/Blaster</span></td>
+            <td><span class="atk-en">W32/Blaster Worm</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:100%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">100.0%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">هجوم ICMP Flood</span></td>
+            <td><span class="atk-en">ICMP Flood</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:100%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">99.7%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">هجوم HTTP Flood</span></td>
+            <td><span class="atk-en">HTTP Flood</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:84%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">84.1%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">استغلال SMB/دودة</span></td>
+            <td><span class="atk-en">SMB Exploit/Worm</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:100%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">99.9%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">دودة Reaper IoT</span></td>
+            <td><span class="atk-en">Reaper IoT Worm</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:99%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">98.7%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">تخمين كلمات مرور SMTP</span></td>
+            <td><span class="atk-en">SMTP Brute Force</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:95%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">95.3%</span></td>
+        </tr><tr>
+            <td><span class="atk-name">شذوذ UDP Port 0</span></td>
+            <td><span class="atk-en">UDP Port 0 Anomaly</span></td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:99%;background:#00e676"></div></div></td>
+            <td><span class="rate-val" style="color:#00e676">98.9%</span></td>
+        </tr></tbody>
+  </table>
+  <div class="chart-container" style="margin-top:1.5rem"><canvas id="attackChart"></canvas></div>
+</div>
+
+<!-- FEATURE IMPORTANCE -->
+<div class="section">
+  <div class="section-header"><i class="fa-solid fa-ranking-star"></i><h2>أهمية الميزات — Feature Importance</h2></div>
+  <table>
+    <thead><tr><th>الميزة</th><th>الأهمية</th><th>النسبة</th></tr></thead>
+    <tbody><tr>
+            <td>sp</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:19%"></div></div></td>
+            <td>19.09%</td>
+        </tr><tr>
+            <td>bytes_per_pkt</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:15%"></div></div></td>
+            <td>14.69%</td>
+        </tr><tr>
+            <td>dp</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:11%"></div></div></td>
+            <td>11.48%</td>
+        </tr><tr>
+            <td>ibyt</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:9%"></div></div></td>
+            <td>9.49%</td>
+        </tr><tr>
+            <td>stos</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:7%"></div></div></td>
+            <td>7.36%</td>
+        </tr><tr>
+            <td>bytes_per_sec</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:6%"></div></div></td>
+            <td>6.03%</td>
+        </tr><tr>
+            <td>td</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:6%"></div></div></td>
+            <td>5.69%</td>
+        </tr><tr>
+            <td>dst_port_cat</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:4%"></div></div></td>
+            <td>4.40%</td>
+        </tr><tr>
+            <td>pkts_per_sec</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:4%"></div></div></td>
+            <td>4.11%</td>
+        </tr><tr>
+            <td>ipkt</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:3%"></div></div></td>
+            <td>3.42%</td>
+        </tr><tr>
+            <td>proto_code</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:2%"></div></div></td>
+            <td>2.36%</td>
+        </tr><tr>
+            <td>log_ibyt</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:2%"></div></div></td>
+            <td>1.98%</td>
+        </tr><tr>
+            <td>src_port_cat</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:2%"></div></div></td>
+            <td>1.94%</td>
+        </tr><tr>
+            <td>rst</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:2%"></div></div></td>
+            <td>1.92%</td>
+        </tr><tr>
+            <td>syn</td>
+            <td><div class="bar-cell"><div class="bar-fill bar-cyan" style="width:1%"></div></div></td>
+            <td>1.40%</td>
+        </tr></tbody>
+  </table>
+</div>
+
+<!-- SCORE DISTRIBUTION -->
+<div class="section">
+  <div class="section-header"><i class="fa-solid fa-chart-area"></i><h2>توزيع درجات الشذوذ — Score Distribution</h2></div>
+  <div class="chart-container"><canvas id="distChart"></canvas></div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div class="section">
+  <div class="section-header"><i class="fa-solid fa-lightbulb"></i><h2>التوصيات — Recommendations</h2></div>
+  <div style="display:flex;flex-direction:column;gap:1rem">
+    <div style="display:flex;gap:1rem;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:1rem;border:1px solid var(--border)">
+      <i class="fa-solid fa-check-circle" style="color:var(--green);font-size:1.3rem;margin-top:.2rem"></i>
+      <div><strong>معدل الإنذار الخاطئ</strong><p style="color:var(--muted);font-size:.9rem;margin-top:.3rem">معدل FPR = 1.39% — مستوى ممتاز يقللعبناء الم аналитик</p></div>
+    </div>
+    <div style="display:flex;gap:1rem;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:1rem;border:1px solid var(--border)">
+      <i class="fa-solid fa-info-circle" style="color:var(--cyan);font-size:1.3rem;margin-top:.2rem"></i>
+      <div><strong>نسبة الاكتشاف</strong><p style="color:var(--muted);font-size:.9rem;margin-top:.3rem">نسبة Recall = 99.5% — النموذج يكشف معظم الهجمات بنجاح</p></div>
+    </div>
+    <div style="display:flex;gap:1rem;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:1rem;border:1px solid var(--border)">
+      <i class="fa-solid fa-shield-halved" style="color:var(--yellow);font-size:1.3rem;margin-top:.2rem"></i>
+      <div><strong>التوصية العامة</strong><p style="color:var(--muted);font-size:.9rem;margin-top:.3rem">النموذج جاهز للنشر في بيئة الإنتاج. يُنصح بمراجعة دورية كل 30 يومًا وتدريب النموذج على بيانات جديدة.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="report-footer">
+  <p><i class="fa-solid fa-shield-halved"></i> SOC Anomaly Guard — Professional Security Report</p>
+  <p>تقرير مُولَّد تلقائيًا — 2026-12-12 08:16:38 | SOC-RPT-20261212081638</p>
+  <p style="margin-top:.5rem">متوافق مع معايير ISO 27001 و NIST SOC 2</p>
+</div>
+
+</div>
+
+<script>
+const binCenters = [0.01, 0.031, 0.051, 0.071, 0.092, 0.112, 0.133, 0.153, 0.173, 0.194, 0.214, 0.235, 0.255, 0.276, 0.296, 0.316, 0.337, 0.357, 0.378, 0.398, 0.418, 0.439, 0.459, 0.48, 0.5, 0.52, 0.541, 0.561, 0.582, 0.602, 0.622, 0.643, 0.663, 0.684, 0.704, 0.724, 0.745, 0.765, 0.786, 0.806, 0.827, 0.847, 0.867, 0.888, 0.908, 0.929, 0.949, 0.969, 0.99];
+const normalCounts = [2678613, 9147, 3995, 2666, 1886, 1110, 1153, 824, 780, 994, 703, 1162, 762, 1054, 1277, 1088, 1623, 1423, 1592, 2089, 1247, 1901, 1567, 2269, 1452, 3236, 1872, 2077, 1062, 824, 1372, 1408, 1618, 1597, 1623, 1142, 899, 908, 554, 620, 530, 438, 278, 442, 489, 1337, 7978, 2389, 2930];
+const anomalyCounts = [7, 8, 9, 7, 17, 6, 10, 8, 19, 15, 15, 22, 11, 35, 40, 48, 67, 70, 84, 132, 73, 123, 116, 186, 136, 301, 191, 238, 142, 142, 202, 239, 293, 333, 343, 245, 237, 255, 215, 245, 249, 247, 177, 392, 495, 1642, 13249, 7051, 214349];
+const attackLabels = ["\u0647\u062c\u0648\u0645 SYN Flood", "\u062f\u0648\u062f\u0629 Red/CodeRed", "\u0647\u062c\u0648\u0645 ICMP Smurf", "\u0647\u062c\u0648\u0645 UDP Flood", "\u0647\u062c\u0648\u0645 LAND", "\u062f\u0648\u062f\u0629 W32/Blaster", "\u0647\u062c\u0648\u0645 ICMP Flood", "\u0647\u062c\u0648\u0645 HTTP Flood", "\u0627\u0633\u062a\u063a\u0644\u0627\u0644 SMB/\u062f\u0648\u062f\u0629", "\u062f\u0648\u062f\u0629 Reaper IoT", "\u062a\u062e\u0645\u064a\u0646 \u0643\u0644\u0645\u0627\u062a \u0645\u0631\u0648\u0631 SMTP", "\u0634\u0630\u0648\u0630 UDP Port 0"];
+const attackRates = [100.0, 100.0, 99.6, 89.1, 99.9, 100.0, 99.7, 84.1, 99.9, 98.7, 95.3, 98.9];
+const attackColors = ["#00e676", "#00e676", "#00e676", "#00e676", "#00e676", "#00e676", "#00e676", "#00e676", "#00e676", "#00e676", "#00e676", "#00e676"];
+
+// Score Distribution
+new Chart(document.getElementById('distChart'), {
+  type: 'bar',
+  data: {
+    labels: binCenters,
+    datasets: [
+      { label: 'تدفقات طبيعية', data: normalCounts, backgroundColor: 'rgba(0,230,118,0.4)', borderColor: '#00e676', borderWidth: 1 },
+      { label: 'هجمات', data: anomalyCounts, backgroundColor: 'rgba(0,212,245,0.4)', borderColor: '#00d4f5', borderWidth: 1 },
+    ],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: { title: { display:true, text:'درجة الاحتمالية', color:'#7a8aa0' }, ticks: { color:'#7a8aa0' }, grid: { color:'rgba(255,255,255,0.03)' } },
+      y: { title: { display:true, text:'العدد', color:'#7a8aa0' }, ticks: { color:'#7a8aa0' }, grid: { color:'rgba(255,255,255,0.03)' } },
+    },
+    plugins: { legend: { labels: { color:'#e8edf5' } } },
+  },
+});
+
+// Attack Chart
+new Chart(document.getElementById('attackChart'), {
+  type: 'bar',
+  data: {
+    labels: attackLabels,
+    datasets: [{ label: 'نسبة الاكتشاف %', data: attackRates, backgroundColor: attackColors, borderColor: attackColors, borderWidth: 2, borderRadius: 6 }],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    scales: {
+      x: { max:100, ticks:{ color:'#7a8aa0', callback: v=>v+'%' }, grid:{ color:'rgba(255,255,255,0.03)' } },
+      y: { ticks:{ color:'#e8edf5' }, grid:{ color:'rgba(255,255,255,0.03)' } },
+    },
+    plugins: { legend: { display:false } },
+  },
+});
+</script>
+</body>
+</html>

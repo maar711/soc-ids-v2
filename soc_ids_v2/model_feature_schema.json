@@ -1,0 +1,220 @@
+{
+  "features": [
+    "td",
+    "sp",
+    "dp",
+    "stos",
+    "ipkt",
+    "ibyt",
+    "same_ip",
+    "same_port",
+    "log_td",
+    "log_ipkt",
+    "log_ibyt",
+    "bytes_per_pkt",
+    "pkts_per_sec",
+    "bytes_per_sec",
+    "syn",
+    "ack",
+    "psh",
+    "rst",
+    "fin",
+    "proto_code",
+    "src_port_cat",
+    "dst_port_cat"
+  ],
+  "schema": {
+    "td": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "Flow duration (seconds)"
+    },
+    "sp": {
+      "type": "numeric",
+      "default": 0,
+      "description": "Source port"
+    },
+    "dp": {
+      "type": "numeric",
+      "default": 0,
+      "description": "Destination port"
+    },
+    "stos": {
+      "type": "numeric",
+      "default": 0,
+      "description": "Source type of service"
+    },
+    "ipkt": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "Input packet count"
+    },
+    "ibyt": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "Input byte count"
+    },
+    "same_ip": {
+      "type": "numeric",
+      "default": 0,
+      "description": "Source IP equals destination IP"
+    },
+    "same_port": {
+      "type": "numeric",
+      "default": 0,
+      "description": "Source port equals destination port"
+    },
+    "log_td": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "log1p(flow duration)"
+    },
+    "log_ipkt": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "log1p(packet count)"
+    },
+    "log_ibyt": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "log1p(byte count)"
+    },
+    "bytes_per_pkt": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "Bytes per packet"
+    },
+    "pkts_per_sec": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "Packets per second"
+    },
+    "bytes_per_sec": {
+      "type": "numeric",
+      "default": 0.0,
+      "description": "Bytes per second"
+    },
+    "syn": {
+      "type": "numeric",
+      "default": 0,
+      "description": "TCP SYN flag"
+    },
+    "ack": {
+      "type": "numeric",
+      "default": 0,
+      "description": "TCP ACK flag"
+    },
+    "psh": {
+      "type": "numeric",
+      "default": 0,
+      "description": "TCP PSH flag"
+    },
+    "rst": {
+      "type": "numeric",
+      "default": 0,
+      "description": "TCP RST flag"
+    },
+    "fin": {
+      "type": "numeric",
+      "default": 0,
+      "description": "TCP FIN flag"
+    },
+    "proto_code": {
+      "type": "numeric",
+      "default": 0,
+      "description": "Encoded protocol"
+    },
+    "src_port_cat": {
+      "type": "numeric",
+      "default": 0,
+      "description": "Source port category code"
+    },
+    "dst_port_cat": {
+      "type": "numeric",
+      "default": 0,
+      "description": "Destination port category code"
+    }
+  },
+  "classes": [
+    "none",
+    "tcp_syn_f",
+    "tcp_red_w",
+    "icmp_smf",
+    "udp_f",
+    "tcp_land",
+    "tcp_w32_w",
+    "icmp_f",
+    "http_f",
+    "tcp_udp_win_p",
+    "udp_reaper_w",
+    "smtp_b",
+    "udp_0"
+  ],
+  "class_info": {
+    "none": {
+      "ar": "طبيعي",
+      "severity": "low",
+      "action": "لا إجراء مطلوب"
+    },
+    "tcp_syn_f": {
+      "ar": "هجوم SYN Flood",
+      "severity": "critical",
+      "action": "تفعيل SYN Cookies وتحديد معدل الاتصالات"
+    },
+    "tcp_red_w": {
+      "ar": "دودة Red/CodeRed",
+      "severity": "critical",
+      "action": "عزل المضيف المصاب وفحص خدمات الويب"
+    },
+    "icmp_smf": {
+      "ar": "هجوم ICMP Smurf",
+      "severity": "high",
+      "action": "حجب ICMP Broadcast وتصفية المصادر المزيفة"
+    },
+    "udp_f": {
+      "ar": "هجوم UDP Flood",
+      "severity": "high",
+      "action": "تحديد معدل UDP وحجب المصادر المتكررة"
+    },
+    "tcp_land": {
+      "ar": "هجوم LAND",
+      "severity": "high",
+      "action": "حجب الحزم ذات عناوين/منافذ مصدر ووجهة متطابقة"
+    },
+    "tcp_w32_w": {
+      "ar": "دودة W32/Blaster",
+      "severity": "critical",
+      "action": "عزل المنفذ 4444 وفحص المضيفين المصابين"
+    },
+    "icmp_f": {
+      "ar": "هجوم ICMP Flood",
+      "severity": "high",
+      "action": "تحديد معدل ICMP وحجب المصادر المتكررة"
+    },
+    "http_f": {
+      "ar": "هجوم HTTP Flood",
+      "severity": "high",
+      "action": "تفعيل WAF وتحديد معدل الطلبات"
+    },
+    "tcp_udp_win_p": {
+      "ar": "استغلال SMB/دودة",
+      "severity": "critical",
+      "action": "عزل المنفذ 445 وتطبيق تحديثات SMB"
+    },
+    "udp_reaper_w": {
+      "ar": "دودة Reaper IoT",
+      "severity": "critical",
+      "action": "عزل أجهزة IoT المصابة وفحص حركة المنافذ"
+    },
+    "smtp_b": {
+      "ar": "تخمين كلمات مرور SMTP",
+      "severity": "high",
+      "action": "تحديد معدل SMTP وتفعيل الحظر المؤقت"
+    },
+    "udp_0": {
+      "ar": "شذوذ UDP Port 0",
+      "severity": "medium",
+      "action": "فحص الحزم ذات المنفذ 0 وحجبها"
+    }
+  }
+}

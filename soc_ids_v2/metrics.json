@@ -1,0 +1,341 @@
+{
+  "binary": {
+    "threshold": 0.5,
+    "accuracy": 0.986836,
+    "precision": 0.863021,
+    "recall": 0.995093,
+    "f1_score": 0.924364,
+    "specificity": 0.986109,
+    "fpr": 0.013891,
+    "fnr": 0.004907,
+    "pr_auc": 0.991795,
+    "roc_auc": 0.999321,
+    "confusion_matrix": {
+      "tn": 2721662,
+      "fp": 38338,
+      "fn": 1191,
+      "tp": 241545
+    },
+    "total_samples": 3002736,
+    "normal_samples": 2760000,
+    "anomaly_samples": 242736
+  },
+  "multiclass": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "per_class": {
+      "tcp_syn_f": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 120081
+      },
+      "tcp_red_w": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 95433
+      },
+      "icmp_smf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9041
+      },
+      "udp_f": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7112
+      },
+      "tcp_land": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3984
+      },
+      "tcp_w32_w": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1846
+      },
+      "icmp_f": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1768
+      },
+      "http_f": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1745
+      },
+      "tcp_udp_win_p": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1247
+      },
+      "udp_reaper_w": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 235
+      },
+      "smtp_b": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 149
+      },
+      "udp_0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 95
+      }
+    },
+    "confusion_matrix": [
+      [
+        120081,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        95433,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        9041,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        7112,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3984,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1846,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1768,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1745,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1247,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        235,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        149,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        95
+      ]
+    ],
+    "class_names": [
+      "tcp_syn_f",
+      "tcp_red_w",
+      "icmp_smf",
+      "udp_f",
+      "tcp_land",
+      "tcp_w32_w",
+      "icmp_f",
+      "http_f",
+      "tcp_udp_win_p",
+      "udp_reaper_w",
+      "smtp_b",
+      "udp_0"
+    ],
+    "total_samples": 242736
+  },
+  "attack_detection_rate": {
+    "tcp_syn_f": 1.0,
+    "tcp_red_w": 0.999675,
+    "icmp_smf": 0.996239,
+    "udp_f": 0.890889,
+    "tcp_land": 0.999498,
+    "tcp_w32_w": 1.0,
+    "icmp_f": 0.997172,
+    "http_f": 0.840688,
+    "tcp_udp_win_p": 0.999198,
+    "udp_reaper_w": 0.987234,
+    "smtp_b": 0.95302,
+    "udp_0": 0.989474
+  },
+  "attack_type_counts": {
+    "none": 13800000,
+    "tcp_syn_f": 600406,
+    "tcp_red_w": 477166,
+    "icmp_smf": 45204,
+    "udp_f": 35561,
+    "tcp_land": 19918,
+    "tcp_w32_w": 9230,
+    "icmp_f": 8837,
+    "http_f": 8724,
+    "tcp_udp_win_p": 6232,
+    "udp_reaper_w": 1176,
+    "smtp_b": 747,
+    "udp_0": 477
+  },
+  "iso": {
+    "threshold": -0.47967994538428604,
+    "fpr": 0.01022,
+    "fnr": 0.998583,
+    "confusion_matrix": {
+      "tn": 181888,
+      "fp": 1878,
+      "fn": 16211,
+      "tp": 23
+    },
+    "sample_size": 1000000
+  },
+  "training_meta": {
+    "rows": 15013678,
+    "attacks": 1213678,
+    "days": {
+      "min": 20190306,
+      "max": 20200131,
+      "days": 48
+    },
+    "binary_best_iteration": 457,
+    "multi_best_iteration": 600,
+    "model_type": "lightgbm_binary+multiclass",
+    "feature_count": 22
+  }
+}

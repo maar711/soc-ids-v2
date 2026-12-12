@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>حارس الشبكة — منصة SOC التفاعلية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+<div class="glow-orb orb-1"></div>
+<div class="glow-orb orb-2"></div>
+
+<div class="app-wrapper">
+
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <h1 class="brand-title">حارس الشبكة</h1>
+        <p class="brand-sub">SOC Anomaly Guard — منصة تحليل التهديدات الذكية</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-status" id="header-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">جارٍ التحقق...</span>
+      </div>
+      <div class="model-badge" id="model-badge">—</div>
+    </div>
+  </header>
+
+  <nav class="tabs-nav" role="tablist">
+    <button class="tab-btn active" data-tab="dashboard"><i class="fa-solid fa-gauge-high"></i> لوحة الرئيسية</button>
+    <button class="tab-btn" data-tab="monitor"><i class="fa-solid fa-tv"></i> مراقبة مباشرة</button>
+    <button class="tab-btn" data-tab="alerts"><i class="fa-solid fa-bell"></i> التنبيهات <span class="alert-count-badge" id="alert-badge">0</span></button>
+    <button class="tab-btn" data-tab="fpr"><i class="fa-solid fa-filter"></i> تقليل الإنذارات</button>
+    <button class="tab-btn" data-tab="attacks"><i class="fa-solid fa-chart-pie"></i> تحليل الهجمات</button>
+    <button class="tab-btn" data-tab="soc"><i class="fa-solid fa-plug"></i> ربط SOC</button>
+    <button class="tab-btn" data-tab="training"><i class="fa-solid fa-rotate"></i> التدريب</button>
+    <button class="tab-btn" data-tab="reports"><i class="fa-solid fa-file-lines"></i> التقارير</button>
+    <button class="tab-btn" data-tab="live"><i class="fa-solid fa-satellite-dish"></i> التقاط مباشر</button>
+  </nav>
+
+  <main class="tabs-content">
+
+    <!-- ═══ TAB 1: DASHBOARD ═══ -->
+    <section class="tab-panel active" id="tab-panel-dashboard">
+      {% if not trained %}
+      <div class="not-ready-card glass-card">
+        <i class="fa-solid fa-triangle-exclamation warn-icon pulse"></i>
+        <h2>النموذج غير متوفر</h2>
+        <p>لم يتم تدريب النموذج بعد. اذهب إلى تبويب <strong>التدريب</strong> لبدء التدريب.</p>
+        <button class="btn btn-primary" onclick="location.reload()"><i class="fa-solid fa-arrows-rotate"></i> إعادة التحميل</button>
+      </div>
+      {% else %}
+
+      <div class="stats-bar" id="quick-stats">
+        <div class="stat-chip" id="stat-accuracy"><i class="fa-solid fa-bullseye"></i><div><span class="stat-num">—</span><span class="stat-lbl">الدقة</span></div></div>
+        <div class="stat-chip highlight-chip" id="stat-fpr"><i class="fa-solid fa-bell-slash"></i><div><span class="stat-num">—</span><span class="stat-lbl">FPR (إنذار خاطئ)</span></div></div>
+        <div class="stat-chip" id="stat-fnr"><i class="fa-solid fa-eye-slash"></i><div><span class="stat-num">—</span><span class="stat-lbl">FNR (تفويت)</span></div></div>
+        <div class="stat-chip" id="stat-f1"><i class="fa-solid fa-star"></i><div><span class="stat-num">—</span><span class="stat-lbl">F1-Score</span></div></div>
+        <div class="stat-chip" id="stat-precision"><i class="fa-solid fa-crosshairs"></i><div><span class="stat-num">—</span><span class="stat-lbl">الدقة الإيجابية</span></div></div>
+        <div class="stat-chip" id="stat-recall"><i class="fa-solid fa-magnifying-glass"></i><div><span class="stat-num">—</span><span class="stat-lbl">الاسترجاع</span></div></div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="glass-card control-card">
+          <div class="card-hdr"><i class="fa-solid fa-sliders text-cyan"></i><h2>ضبط عتبة قرار النموذج</h2></div>
+          <p class="card-desc">تحريك الشريط يجعل النموذج أكثر تحفظاً، مما يقلل <strong>الإنذارات الخاطئة (FPR)</strong>.</p>
+          <div class="slider-wrap">
+            <div class="slider-hdr">
+              <span class="slider-side">إنذارات أكثر</span>
+              <span class="threshold-badge" id="threshold-val">0.500</span>
+              <span class="slider-side">تحفظ أعلى</span>
+            </div>
+            <input type="range" id="threshold-slider" class="slider" min="0.01" max="0.99" step="0.01" value="0.50"/>
+          </div>
+          <div class="fpr-reduction-box">
+            <div class="fpr-label">تقليل الإنذارات الخاطئة</div>
+            <div class="fpr-bar-wrap"><div class="fpr-bar" id="fpr-bar"></div></div>
+            <div class="fpr-nums">
+              <span>FPR الحالي: <strong id="fpr-current">—</strong></span>
+              <span>FPR افتراضي: <strong id="fpr-default">—</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-table-cells text-cyan"></i><h2>مصفوفة الارتباك</h2></div>
+          <div class="conf-matrix">
+            <div class="cm-corner"></div>
+            <div class="cm-hdr">متوقع: طبيعي</div>
+            <div class="cm-hdr">متوقع: هجوم</div>
+            <div class="cm-row-hdr">فعلي: طبيعي</div>
+            <div class="cm-cell cm-tn"><span id="cm-tn">—</span><small>True Negative</small></div>
+            <div class="cm-cell cm-fp"><span id="cm-fp">—</span><small>False Positive</small></div>
+            <div class="cm-row-hdr">فعلي: هجوم</div>
+            <div class="cm-cell cm-fn"><span id="cm-fn">—</span><small>False Negative</small></div>
+            <div class="cm-cell cm-tp"><span id="cm-tp">—</span><small>True Positive</small></div>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-chart-area text-cyan"></i><h2>توزيع درجات الشذوذ وخط القرار</h2></div>
+          <div class="chart-wrap"><canvas id="dist-chart"></canvas></div>
+        </div>
+
+        <div class="glass-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-network-wired text-cyan"></i><h2>فحص تدفق الشبكة الفوري</h2></div>
+          <p class="card-desc">أدخل قيم تدفق شبكي لفحصه بالنموذج الحالي والحصول على حكم فوري.</p>
+          <form id="predict-form">
+            <div class="form-grid" id="form-fields">
+              <div class="form-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> جارٍ تحميل الحقول...</div>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-accent btn-lg" id="predict-btn"><i class="fa-solid fa-magnifying-glass"></i> فحص التدفق</button>
+            </div>
+          </form>
+          <div id="predict-result" class="result-box hidden"></div>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- ═══ TAB: MONITOR ═══ -->
+    <section class="tab-panel" id="tab-panel-monitor">
+      <div class="monitor-header">
+        <div class="monitor-title-row">
+          <h2><i class="fa-solid fa-satellite-dish"></i> مراقبة مباشرة — Live Monitoring Dashboard</h2>
+          <div class="monitor-live-badge"><span class="monitor-pulse-dot"></span> مباشر</div>
+        </div>
+        <p class="card-desc">رصد لحظي لحال النظام وال威胁ات والشبكة — تحديث تلقائي كل ثانيتين</p>
+      </div>
+
+      <!-- SYSTEM GAUGES -->
+      <div class="monitor-gauges-row" id="monitor-gauges">
+        <div class="gauge-card">
+          <div class="gauge-ring-wrap">
+            <svg class="gauge-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+              <circle cx="60" cy="60" r="52" class="gauge-fill cpu-fill" id="gauge-cpu-ring"/>
+            </svg>
+            <div class="gauge-center"><span id="gauge-cpu-val">0%</span></div>
+          </div>
+          <div class="gauge-label"><i class="fa-solid fa-microchip"></i> المعالج</div>
+        </div>
+        <div class="gauge-card">
+          <div class="gauge-ring-wrap">
+            <svg class="gauge-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+              <circle cx="60" cy="60" r="52" class="gauge-fill mem-fill" id="gauge-mem-ring"/>
+            </svg>
+            <div class="gauge-center"><span id="gauge-mem-val">0%</span></div>
+          </div>
+          <div class="gauge-label"><i class="fa-solid fa-memory"></i> الذاكرة</div>
+        </div>
+        <div class="gauge-card">
+          <div class="gauge-ring-wrap">
+            <svg class="gauge-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+              <circle cx="60" cy="60" r="52" class="gauge-fill disk-fill" id="gauge-disk-ring"/>
+            </svg>
+            <div class="gauge-center"><span id="gauge-disk-val">0%</span></div>
+          </div>
+          <div class="gauge-label"><i class="fa-solid fa-hard-drive"></i> القرص</div>
+        </div>
+        <div class="gauge-card">
+          <div class="gauge-ring-wrap">
+            <svg class="gauge-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+              <circle cx="60" cy="60" r="52" class="gauge-fill net-fill" id="gauge-net-ring"/>
+            </svg>
+            <div class="gauge-center"><span id="gauge-net-val">0</span></div>
+          </div>
+          <div class="gauge-label"><i class="fa-solid fa-network-wired"></i> الشبكة</div>
+        </div>
+      </div>
+
+      <!-- LIVE CHARTS ROW -->
+      <div class="two-col-grid">
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-chart-line text-cyan"></i><h2>استخدام المعالج والذاكرة</h2></div>
+          <div class="chart-wrap"><canvas id="monitor-cpu-mem-chart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-arrow-up text-green"></i><h2>حركة الشبكة — Network I/O</h2></div>
+          <div class="chart-wrap"><canvas id="monitor-net-chart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ALERTS + MODEL ROW -->
+      <div class="two-col-grid">
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-bell text-pink"></i><h2>آخر التنبيهات — Live Alerts</h2></div>
+          <div class="monitor-alert-counts" id="monitor-alert-counts">
+            <div class="malert critical"><span class="malert-num" id="m-alert-crit">0</span><span>حرج</span></div>
+            <div class="malert high"><span class="malert-num" id="m-alert-high">0</span><span>مرتفع</span></div>
+            <div class="malert medium"><span class="malert-num" id="m-alert-med">0</span><span>متوسط</span></div>
+            <div class="malert low"><span class="malert-num" id="m-alert-low">0</span><span>منخفض</span></div>
+          </div>
+          <div id="monitor-alerts-feed" class="monitor-alerts-feed">
+            <div class="monitor-empty"><i class="fa-solid fa-shield-check"></i> لا توجد تنبيهات</div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-robot text-yellow"></i><h2>حالة النموذج — Model Status</h2></div>
+          <div class="monitor-model-info" id="monitor-model-info">
+            <div class="form-loading"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+          </div>
+          <div class="monitor-chart-area">
+            <div class="card-hdr" style="margin-top:1rem"><i class="fa-solid fa-chart-pie text-yellow"></i><h2>توزيع التنبيهات</h2></div>
+            <div class="chart-wrap" style="height:220px"><canvas id="monitor-alert-pie"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE CAPTURE + NETWORK -->
+      <div class="two-col-grid">
+        <div class="glass-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-satellite-dish text-cyan"></i><h2>رصد الشبكة الحي — Live Network Monitor</h2></div>
+          <div class="monitor-net-live" id="monitor-net-live">
+            <div class="monitor-net-stat"><span class="mns-label">الحزم المرسلة</span><span class="mns-val" id="m-net-sent">0</span></div>
+            <div class="monitor-net-stat"><span class="mns-label">الحزم المستلمة</span><span class="mns-val" id="m-net-recv">0</span></div>
+            <div class="monitor-net-stat"><span class="mns-label">البيانات المرسلة</span><span class="mns-val" id="m-net-sent-gb">0 GB</span></div>
+            <div class="monitor-net-stat"><span class="mns-label">البيانات المستلمة</span><span class="mns-val" id="m-net-recv-gb">0 GB</span></div>
+          </div>
+          <div class="monitor-interfaces-list" id="monitor-interfaces"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══ TAB 2: ALERTS ═══ -->
+    <section class="tab-panel" id="tab-panel-alerts">
+      <div class="two-col-grid">
+        <div class="glass-card full-width">
+          <div class="card-hdr">
+            <i class="fa-solid fa-bell text-pink"></i>
+            <h2>سجل التنبيهات والتهديدات</h2>
+            <div class="card-actions">
+              <select id="alert-severity-filter" class="form-ctrl" style="width:auto">
+                <option value="">جميع الشدات</option>
+                <option value="critical">حرج فقط</option>
+                <option value="high">مرتفع فقط</option>
+                <option value="medium">متوسط فقط</option>
+              </select>
+              <button class="btn btn-sm" onclick="clearAlerts()"><i class="fa-solid fa-trash"></i> مسح</button>
+            </div>
+          </div>
+          <div class="alert-stats-row" id="alert-stats-row">
+            <div class="alert-stat"><span class="alert-stat-num" id="total-alerts">0</span><span>إجمالي</span></div>
+            <div class="alert-stat critical"><span class="alert-stat-num" id="critical-alerts">0</span><span>حرج</span></div>
+            <div class="alert-stat high"><span class="alert-stat-num" id="high-alerts">0</span><span>مرتفع</span></div>
+            <div class="alert-stat medium"><span class="alert-stat-num" id="medium-alerts">0</span><span>متوسط</span></div>
+          </div>
+          <div id="alerts-list" class="alerts-list">
+            <div class="form-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> جارٍ التحميل...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 3: FPR REDUCTION ═══ -->
+    <section class="tab-panel" id="tab-panel-fpr">
+      <div class="two-col-grid">
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-chart-line text-green"></i><h2>تحليل تقليل الإنذارات الخاطئة</h2></div>
+          <p class="card-desc">grafico يوضح العلاقة بين عتبة القرار ومعدل FPR. اختر العتبة المثلى لتقليل الإنذارات الخاطئة مع الحفاظ على كشف الهجمات.</p>
+          <div class="chart-wrap"><canvas id="fpr-chart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-lightbulb text-green"></i><h2>توصيات العتبة المثلى</h2></div>
+          <div id="fpr-recommendations" class="recommendations-box">
+            <div class="form-loading"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 4: ATTACKS ANALYSIS ═══ -->
+    <section class="tab-panel" id="tab-panel-attacks">
+      <div class="two-col-grid">
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-chart-pie text-pink"></i><h2>توزيع أنواع الهجمات</h2></div>
+          <div class="chart-wrap" style="height:320px"><canvas id="attack-donut-chart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-shield-virus text-pink"></i><h2>نسبة اكتشاف كل هجوم</h2></div>
+          <div id="attack-detection-list" class="detection-list">
+            <div class="form-loading"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-ranking-star text-pink"></i><h2>أهمية الميزات (Feature Importance)</h2></div>
+          <div class="chart-wrap"><canvas id="importance-chart"></canvas></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-chart-bar text-pink"></i><h2>مقارنة نسب الاكتشاف</h2></div>
+          <div class="chart-wrap"><canvas id="attack-bar-chart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 5: SOC INTEGRATION ═══ -->
+    <section class="tab-panel" id="tab-panel-soc">
+      <div class="two-col-grid">
+
+        <div class="glass-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-plug text-yellow"></i><h2>المنصات المدعومة — Supported Platforms</h2></div>
+          <p class="card-desc">ربط النظام مع أكثر من 12 منصة SOC عالمية عبر API موحّد.</p>
+
+          <div class="soc-platforms-grid">
+            <div class="platform-category">
+              <h3><i class="fa-solid fa-server"></i> SIEM — إدارة معلومات وأحداث الأمان</h3>
+              <div class="platform-cards">
+                <div class="platform-card" onclick="testPlatform('splunk')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#65a637,#1e88e5)"><i class="fa-solid fa-cube"></i></div>
+                  <strong>Splunk ES</strong>
+                  <span>/api/soc-integration/splunk</span>
+                </div>
+                <div class="platform-card" onclick="testPlatform('qradar')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#0f62fe,#a56eff)"><i class="fa-solid fa-shield-halved"></i></div>
+                  <strong>IBM QRadar</strong>
+                  <span>/api/soc-integration/qradar</span>
+                </div>
+                <div class="platform-card" onclick="testPlatform('sentinel')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#0078d4,#50e6ff)"><i class="fa-brands fa-microsoft"></i></div>
+                  <strong>MS Sentinel</strong>
+                  <span>/api/soc-integration/sentinel</span>
+                </div>
+                <div class="platform-card" onclick="testPlatform('chronicle')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#ea4335,#fbbc04)"><i class="fa-brands fa-google"></i></div>
+                  <strong>Chronicle</strong>
+                  <span>/api/soc-integration/chronicle</span>
+                </div>
+                <div class="platform-card" onclick="testPlatform('elastic')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#00bfb3,#f04e7a)"><i class="fa-solid fa-magnifying-glass"></i></div>
+                  <strong>Elastic SIEM</strong>
+                  <span>/api/soc-integration/elastic</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="platform-category">
+              <h3><i class="fa-solid fa-robot"></i> SOAR — الأتمتة والاستجابة الأمنية</h3>
+              <div class="platform-cards">
+                <div class="platform-card" onclick="testPlatform('xsoar')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#e2231a,#ff6d00)"><i class="fa-solid fa-bolt"></i></div>
+                  <strong>Cortex XSOAR</strong>
+                  <span>/api/soc-integration/xsoar</span>
+                </div>
+                <div class="platform-card" onclick="testPlatform('soar')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#65a637,#1e88e5)"><i class="fa-solid fa-cogs"></i></div>
+                  <strong>Splunk SOAR</strong>
+                  <span>/api/soc-integration/soar</span>
+                </div>
+                <div class="platform-card" onclick="testPlatform('swimlane')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#00b2a9,#6c5ce7)"><i class="fa-solid fa-water"></i></div>
+                  <strong>Swimlane</strong>
+                  <span>/api/soc-integration/swimlane</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="platform-category">
+              <h3><i class="fa-solid fa-shield-virus"></i> XDR — كشف واستجابة موسّعة</h3>
+              <div class="platform-cards">
+                <div class="platform-card" onclick="testPlatform('crowdstrike')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#e2231a,#ff6d00)"><i class="fa-solid fa-dragon"></i></div>
+                  <strong>CrowdStrike</strong>
+                  <span>/api/soc-integration/crowdstrike</span>
+                </div>
+                <div class="platform-card" onclick="testPlatform('defender')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#0078d4,#50e6ff)"><i class="fa-brands fa-microsoft"></i></div>
+                  <strong>Defender XDR</strong>
+                  <span>/api/soc-integration/defender</span>
+                </div>
+                <div class="platform-card" onclick="testPlatform('sentinelone')">
+                  <div class="platform-icon" style="background:linear-gradient(135deg,#4caf50,#81c784)"><i class="fa-solid fa-eye"></i></div>
+                  <strong>SentinelOne</strong>
+                  <span>/api/soc-integration/sentinelone</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-vial text-yellow"></i><h2>اختبار الربط</h2></div>
+          <p class="card-desc">اختبر اتصال النموذج مع أي منصة SOC.</p>
+          <div class="form-group">
+            <label>اختر المنصة</label>
+            <select id="soc-test-platform" class="form-ctrl">
+              <optgroup label="SIEM">
+                <option value="splunk">Splunk Enterprise Security</option>
+                <option value="qradar">IBM QRadar</option>
+                <option value="sentinel">Microsoft Sentinel</option>
+                <option value="chronicle">Google Chronicle</option>
+                <option value="elastic">Elastic Security</option>
+                <option value="siem">Generic SIEM</option>
+              </optgroup>
+              <optgroup label="SOAR">
+                <option value="xsoar">Palo Alto Cortex XSOAR</option>
+                <option value="soar">Splunk SOAR</option>
+                <option value="swimlane">Swimlane SOAR</option>
+              </optgroup>
+              <optgroup label="XDR">
+                <option value="crowdstrike">CrowdStrike Falcon</option>
+                <option value="defender">Microsoft Defender XDR</option>
+                <option value="sentinelone">SentinelOne</option>
+                <option value="xdr">Generic XDR</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>عتبة القرار</label>
+            <input type="number" id="soc-test-threshold" value="0.50" min="0.01" max="0.99" step="0.01" class="form-ctrl"/>
+          </div>
+          <button class="btn btn-primary" onclick="testSOCIntegration()"><i class="fa-solid fa-play"></i> اختبار الربط</button>
+          <pre id="soc-test-result" class="txt-preview" style="margin-top:1rem;min-height:100px">اختر المنصة واضغط اختبار...</pre>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-code text-yellow"></i><h2>أمثلة الاستدعاء</h2></div>
+          <div class="integration-guide">
+            <div class="code-tabs">
+              <button class="code-tab active" onclick="showCodeTab('curl')">cURL</button>
+              <button class="code-tab" onclick="showCodeTab('python')">Python</button>
+              <button class="code-tab" onclick="showCodeTab('js')">JavaScript</button>
+            </div>
+            <pre id="code-curl" class="code-block">curl -X POST http://SERVER:5000/api/soc-integration/splunk \
+  -H "Content-Type: application/json" \
+  -d '{
+    "events": [{
+      "src_ip": "192.168.1.100",
+      "dst_ip": "10.0.0.1",
+      "protocol": "TCP",
+      "src_port": "443",
+      "dst_port": "80"
+    }],
+    "threshold": 0.5
+  }'</pre>
+            <pre id="code-python" class="code-block hidden">import requests
+
+url = "http://SERVER:5000/api/soc-integration/splunk"
+payload = {
+    "events": [{
+        "src_ip": "192.168.1.100",
+        "dst_ip": "10.0.0.1",
+        "protocol": "TCP",
+    }],
+    "threshold": 0.5
+}
+
+response = requests.post(url, json=payload)
+print(response.json())</pre>
+            <pre id="code-js" class="code-block hidden">const response = await fetch('http://SERVER:5000/api/soc-integration/splunk', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    events: [{
+      src_ip: '192.168.1.100',
+      dst_ip: '10.0.0.1',
+      protocol: 'TCP',
+    }],
+    threshold: 0.5
+  })
+});
+const data = await response.json();</pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ TAB 6: TRAINING ═══ -->
+    <section class="tab-panel" id="tab-panel-training">
+      <div class="two-col-grid">
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-upload text-green"></i><h2>تدريب على بيانات جديدة</h2></div>
+          <p class="card-desc">ارفع ملف CSV جديد لإعادة التدريب أو تحديث النموذج.</p>
+          <form id="retrain-form" enctype="multipart/form-data">
+            <div class="form-group">
+              <label>ملف بيانات CSV <span class="opt-badge">اختياري</span></label>
+              <div class="file-drop-zone" id="file-drop-zone">
+                <i class="fa-solid fa-file-csv" style="font-size:2rem;color:var(--cyan)"></i>
+                <p>اسحب الملف هنا أو <label for="csv-file-input" class="file-browse-link">تصفح</label></p>
+                <input type="file" id="csv-file-input" name="file" accept=".csv" style="display:none"/>
+                <p class="file-name-display" id="file-name-display"></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>حجم بيانات التدريب</label><input type="number" name="train_size" value="15000000" min="10000" max="40000000" class="form-ctrl"/></div>
+              <div class="form-group"><label>عتبة القرار</label><input type="number" name="threshold" value="0.50" min="0.01" max="0.99" step="0.01" class="form-ctrl"/></div>
+            </div>
+            <div class="toggle-row">
+              <label class="toggle-label">
+                <input type="checkbox" name="shuffle_check" id="shuffle-toggle" checked/>
+                <span class="toggle-switch"></span>
+                خلط البيانات قبل التدريب
+              </label>
+            </div>
+            <button type="submit" class="btn btn-green btn-lg" id="retrain-btn"><i class="fa-solid fa-play"></i> بدء إعادة التدريب</button>
+          </form>
+          <div id="training-progress" class="training-progress hidden">
+            <div class="progress-header"><i class="fa-solid fa-circle-notch fa-spin"></i><span id="training-progress-text">جارٍ التدريب...</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-anim" id="prog-bar-anim"></div></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-info-circle text-green"></i><h2>معلومات النموذج الحالي</h2></div>
+          <div class="model-info-grid" id="model-info-grid">
+            <div class="form-loading"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 7: REPORTS ═══ -->
+    <section class="tab-panel" id="tab-panel-reports">
+      <div class="two-col-grid">
+
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-wand-magic-sparkles text-yellow"></i><h2>توليد التقارير الاحترافية</h2></div>
+          <p class="card-desc">توليد تقرير أمني احترافي متوافق مع معايير ISO 27001 و NIST SOC 2 بجميع الصيغ.</p>
+          <button class="btn btn-primary btn-lg" id="generate-reports-btn" onclick="generateAllReports()"><i class="fa-solid fa-file-export"></i> توليد جميع التقارير</button>
+          <div id="reports-generation-status" class="hidden" style="margin-top:1rem">
+            <div class="training-progress"><div class="progress-header"><i class="fa-solid fa-circle-notch fa-spin"></i><span id="reports-gen-text">جارٍ التوليد...</span></div></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-hdr"><i class="fa-solid fa-eye text-yellow"></i><h2>معاينة التقرير</h2></div>
+          <p class="card-desc">معاينة سريعة لمحتوى التقرير قبل التنزيل.</p>
+          <button class="btn btn-accent" onclick="previewReport()"><i class="fa-solid fa-eye"></i> معاينة التقرير</button>
+          <div id="report-preview-content" class="report-preview-box hidden" style="margin-top:1rem"></div>
+        </div>
+
+        <div class="glass-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-download text-yellow"></i><h2>تنزيل التقارير الاحترافية</h2></div>
+          <p class="card-desc">تقارير أمنية احترافية بمعايير عالمية — متوافقة مع ISO 27001, NIST, SOC 2</p>
+          <div class="report-buttons-grid">
+            <a href="/api/download-report/html" class="report-btn html-btn">
+              <i class="fa-brands fa-html5"></i>
+              <div><strong>تقرير HTML احترافي</strong><span>تقرير تفاعلي مع رسوم بيانية تفاعلية وتصميم عصري — يُنصح به للمراجعة على الويب</span></div>
+            </a>
+            <a href="/api/download-report/pdf" class="report-btn pdf-btn">
+              <i class="fa-solid fa-file-pdf"></i>
+              <div><strong>تقرير PDF رسمي</strong><span>تقرير مُنسَّق للطباعة وإرفاقه في الاجتماعات — متوافق مع معايير التقارير الرسمية</span></div>
+            </a>
+            <a href="/api/download-report/csv" class="report-btn csv-btn">
+              <i class="fa-solid fa-file-csv"></i>
+              <div><strong>تقرير CSV للتحليل</strong><span>بيانات منظمة لتحليل في Excel أو Google Sheets — يشمل جميع المقياسات والهجمات</span></div>
+            </a>
+            <a href="/api/download-report/json" class="report-btn json-btn">
+              <i class="fa-solid fa-code"></i>
+              <div><strong>تقرير JSON للأنظمة</strong><span>بيانات منظمة للاستيراد في أنظمة SIEM أو الأتمتة — متوافق مع APIs</span></div>
+            </a>
+            <a href="/api/download-report/txt" class="report-btn txt-btn">
+              <i class="fa-solid fa-file-lines"></i>
+              <div><strong>تقرير TXT مُفصَّل</strong><span>ملخص نصي شامل مع رسوم بيانية نصية — مناسب للسجلات والأرشيف</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="glass-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-chart-simple text-yellow"></i><h2>ملخص التقرير</h2></div>
+          <div id="report-summary" class="report-summary-grid">
+            <div class="form-loading"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ TAB 8: LIVE CAPTURE ═══ -->
+    <section class="tab-panel" id="tab-panel-live">
+      <div class="two-col-grid">
+
+        <div class="glass-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-satellite-dish text-cyan"></i><h2>التقاط حي لحركة الشبكة — Live Traffic Capture</h2></div>
+          <p class="card-desc">التقاط الحزم من بطاقة الشبكة وتحليلها فوراً بالنموذج الذكي للكشف عن التهديدات.</p>
+          <div class="live-control-bar">
+            <div class="form-group" style="min-width:220px">
+              <label>بطاقة الشبكة</label>
+              <select id="live-interface" class="form-ctrl">
+                <option value="">— اختر الواجهة —</option>
+              </select>
+            </div>
+            <div class="form-group" style="min-width:140px">
+              <label>عتبة القرار</label>
+              <input type="number" id="live-threshold" class="form-ctrl" value="0.50" min="0.01" max="0.99" step="0.01"/>
+            </div>
+            <div class="live-btn-group">
+              <button class="btn btn-green btn-lg" id="live-start-btn" onclick="startLiveCapture()">
+                <i class="fa-solid fa-play"></i> بدء التقاط
+              </button>
+              <button class="btn btn-accent btn-lg" id="live-stop-btn" onclick="stopLiveCapture()" disabled>
+                <i class="fa-solid fa-stop"></i> إيقاف
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-chart-line text-green"></i><h2>إحصائيات التقاط مباشرة</h2></div>
+          <div class="live-stats-bar" id="live-stats-bar">
+            <div class="live-stat"><i class="fa-solid fa-circle" style="color:var(--muted)"></i><span class="live-stat-num" id="live-status-dot">متوقف</span><span class="live-stat-lbl">الحالة</span></div>
+            <div class="live-stat"><i class="fa-solid fa-clock"></i><span class="live-stat-num" id="live-elapsed">0s</span><span class="live-stat-lbl">المدة</span></div>
+            <div class="live-stat"><i class="fa-solid fa-cube"></i><span class="live-stat-num" id="live-packets">0</span><span class="live-stat-lbl">الحزم</span></div>
+            <div class="live-stat"><i class="fa-solid fa-exchange-alt"></i><span class="live-stat-num" id="live-flows">0</span><span class="live-stat-lbl">التدفقات</span></div>
+            <div class="live-stat"><i class="fa-solid fa-bolt"></i><span class="live-stat-num" id="live-pps">0</span><span class="live-stat-lbl">حزم/ثانية</span></div>
+            <div class="live-stat highlight-chip"><i class="fa-solid fa-triangle-exclamation"></i><span class="live-stat-num" id="live-anomalies">0</span><span class="live-stat-lbl">شذوذات</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card full-width">
+          <div class="card-hdr"><i class="fa-solid fa-list text-yellow"></i><h2>نتائج التحليل الفوري</h2></div>
+          <p class="card-desc">التدفقات المُحلَّلة بالنموذج — الشذوذات تظهر باللون الأحمر.</p>
+          <div id="live-results-list" class="live-results-list">
+            <div class="form-loading" id="live-placeholder"><i class="fa-solid fa-satellite-dish" style="font-size:2rem;color:var(--cyan);display:block;margin-bottom:1rem"></i>ابدأ التقاط الحركة لعرض النتائج هنا</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>نظام حارس الشبكة — SOC Anomaly Guard &copy; 2026 | منصة تحليل التهديدات الذكية لتقليل الإنذارات الخاطئة</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

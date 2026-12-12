@@ -1,0 +1,13 @@
+﻿is_attack,attack_score,attack_type,attack_type_ar,severity,confidence,recommended_action
+True,0.973241,tcp_w32_w,دودة W32/Blaster,critical,1.0,عزل المنفذ 4444 وفحص المضيفين المصابين
+True,0.927892,udp_0,شذوذ UDP Port 0,medium,1.0,فحص الحزم ذات المنفذ 0 وحجبها
+False,0.428788,none,طبيعي,low,0.571212,لا إجراء مطلوب
+True,0.999651,icmp_smf,هجوم ICMP Smurf,high,1.0,حجب ICMP Broadcast وتصفية المصادر المزيفة
+True,0.84623,icmp_f,هجوم ICMP Flood,high,1.0,تحديد معدل ICMP وحجب المصادر المتكررة
+True,0.986534,tcp_land,هجوم LAND,high,1.0,حجب الحزم ذات عناوين/منافذ مصدر ووجهة متطابقة
+True,0.973783,udp_reaper_w,دودة Reaper IoT,critical,1.0,عزل أجهزة IoT المصابة وفحص حركة المنافذ
+True,0.997242,tcp_red_w,دودة Red/CodeRed,critical,1.0,عزل المضيف المصاب وفحص خدمات الويب
+True,0.923965,tcp_udp_win_p,استغلال SMB/دودة,critical,1.0,عزل المنفذ 445 وتطبيق تحديثات SMB
+True,0.999926,tcp_syn_f,هجوم SYN Flood,critical,1.0,تفعيل SYN Cookies وتحديد معدل الاتصالات
+True,0.868527,smtp_b,تخمين كلمات مرور SMTP,high,1.0,تحديد معدل SMTP وتفعيل الحظر المؤقت
+True,0.982332,udp_f,هجوم UDP Flood,high,1.0,تحديد معدل UDP وحجب المصادر المتكررة

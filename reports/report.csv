@@ -1,0 +1,58 @@
+﻿SOC Anomaly Guard — Professional Report
+Report ID,SOC-RPT-20261212081638
+Date,2026-12-12 08:16:38
+Model Type,lightgbm_binary+multiclass
+Threshold,0.5
+
+=== Performance Metrics ===
+Metric,Value,Percentage
+Accuracy,0.986836,98.68%
+Precision,0.863021,86.30%
+Recall,0.995093,99.51%
+F1-Score,0.924364,92.44%
+Specificity,0.986109,98.61%
+FPR,0.013891,1.39%
+FNR,0.004907,0.49%
+
+=== Confusion Matrix ===
+,Predicted Normal,Predicted Attack
+Actual Normal,2721662,38338
+Actual Attack,1191,241545
+
+=== Attack Detection Rates ===
+Attack Type (AR),Attack Type (EN),Detection Rate
+هجوم SYN Flood,SYN Flood,100.0%
+دودة Red/CodeRed,Red/CodeRed Worm,100.0%
+هجوم ICMP Smurf,ICMP Smurf,99.6%
+هجوم UDP Flood,UDP Flood,89.1%
+هجوم LAND,LAND Attack,99.9%
+دودة W32/Blaster,W32/Blaster Worm,100.0%
+هجوم ICMP Flood,ICMP Flood,99.7%
+هجوم HTTP Flood,HTTP Flood,84.1%
+استغلال SMB/دودة,SMB Exploit/Worm,99.9%
+دودة Reaper IoT,Reaper IoT Worm,98.7%
+تخمين كلمات مرور SMTP,SMTP Brute Force,95.3%
+شذوذ UDP Port 0,UDP Port 0 Anomaly,98.9%
+
+=== Top Feature Importance ===
+Feature,Importance,Percentage
+sp,0.190901,19.09%
+bytes_per_pkt,0.146926,14.69%
+dp,0.114844,11.48%
+ibyt,0.094904,9.49%
+stos,0.073622,7.36%
+bytes_per_sec,0.060316,6.03%
+td,0.056893,5.69%
+dst_port_cat,0.043975,4.40%
+pkts_per_sec,0.041117,4.11%
+ipkt,0.034199,3.42%
+proto_code,0.023576,2.36%
+log_ibyt,0.019835,1.98%
+src_port_cat,0.019447,1.94%
+rst,0.019164,1.92%
+syn,0.014011,1.40%
+ack,0.012741,1.27%
+log_td,0.011506,1.15%
+fin,0.00907,0.91%
+log_ipkt,0.007023,0.70%
+psh,0.00427,0.43%

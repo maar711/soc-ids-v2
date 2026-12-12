@@ -1,0 +1,30 @@
+# Large raw dataset (26.9 GB) and generated caches
+allFlows.csv
+cache/
+legacy/
+
+# Legacy / unused artifacts
+isolation_forest_model.joblib
+network_behavior_model.json
+soc_model_ensemble_legacy.joblib
+soc_ids_v2/iso_model.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Logs / local database
+*.log
+server.log
+soc_platform.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
